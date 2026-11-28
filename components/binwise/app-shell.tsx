@@ -14,6 +14,8 @@ import { CommunityImpact } from "./community-impact"
 import { AuthorityDashboard } from "./authority/authority-dashboard"
 import { WorkerDashboard } from "./worker-dashboard"
 import { AdminDashboard } from "./admin-dashboard"
+import { AccountMenu } from "./account-menu"
+import type { Account } from "@/lib/auth/types"
 
 export type View = "home" | "report" | "track" | "donate" | "eco" | "impact" | "authority" | "worker" | "admin"
 
@@ -45,7 +47,7 @@ const NAV: Record<Role, { view: View; label: string }[]> = {
   ],
 }
 
-export function AppShell() {
+export function AppShell({ account }: { account: Account | null }) {
   const { ready } = useBinWise()
   const [role, setRole] = useState<Role>("citizen")
   const [view, setView] = useState<View>("home")
@@ -88,9 +90,13 @@ export function AppShell() {
                 <span className="text-[11px] text-muted-foreground">Smart waste, accountable cities</span>
               </span>
             </button>
+            <div className="lg:hidden">
+              <AccountMenu account={account} />
+            </div>
           </div>
 
-          <div className="flex flex-col gap-1">
+          <div className="flex items-end gap-4">
+          <div className="flex min-w-0 flex-col gap-1">
             <span id="role-label" className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
               Demo role
             </span>
@@ -115,6 +121,10 @@ export function AppShell() {
                   </button>
                 )
               })}
+            </div>
+          </div>
+            <div className="hidden pb-1 lg:block">
+              <AccountMenu account={account} />
             </div>
           </div>
         </div>
