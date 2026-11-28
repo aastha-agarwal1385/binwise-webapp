@@ -19,6 +19,8 @@ import type {
 
 const STORAGE_KEY = "binwise-demo-state"
 
+export const PRIORITY_LOCKED_STATUSES: readonly ReportStatus[] = ["Resolved", "Rejected"]
+
 export const POINT_RULES = {
   reportVerified: 20,
   reportResolved: 30,
@@ -220,13 +222,15 @@ export function BinWiseProvider({ children }: { children: React.ReactNode }) {
           `${id} assigned to ${workerName(workerId)}`,
         ),
       setPriority: (id, priority) =>
-        setState((s) =>
-          withActivity(
-            { ...s, reports: s.reports.map((r) => (r.id === id ? { ...r, priority, updatedAt: now() } : r)) },
-            "authority",
-            `${id} priority set to ${priority}`,
-          ),
-        ),
+      setState((s) => {
+        const r = s.reports.find((x) => x.id === id)
+        if (!r || PRIORITY_LOCKED_STATUSES.includes(r.status) || r.priority === priority) return s
+        return withActivity(
+          { ...s, reports: s.reports.map((x) => (x.id === id ? { ...x, priority, updatedAt: now() } : x)) },
+          "authority",
+          `${id} priority set to ${priority}`,
+        )
+      }),
       acceptTask: (id, name) =>
         setState((s) => {
           const r = s.reports.find((x) => x.id === id)

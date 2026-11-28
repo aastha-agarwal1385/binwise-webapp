@@ -114,17 +114,18 @@ function DetailBody({ reportId }: { reportId: string }) {
           <section className="flex flex-col gap-3 rounded-xl border p-4" aria-label="Actions">
             <h3 className="text-sm font-semibold">Actions</h3>
 
-            {!closed && (
-              <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1.5">
                 <Label htmlFor="priority">Priority</Label>
                 <Select
                   value={report.priority}
+                  disabled={closed}
                   onValueChange={(v) => {
+                    if (closed || v === report.priority) return
                     b.setPriority(report.id, v as Priority)
                     toast.success(`Priority set to ${v}`)
                   }}
                 >
-                  <SelectTrigger id="priority" className="w-full">
+                  <SelectTrigger id="priority" className="w-full" aria-describedby={closed ? "priority-locked" : undefined}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -135,8 +136,12 @@ function DetailBody({ reportId }: { reportId: string }) {
                     ))}
                   </SelectContent>
                 </Select>
+                {closed && (
+                  <p id="priority-locked" className="text-xs text-muted-foreground">
+                    Priority is locked because this report is {report.status.toLowerCase()}.
+                  </p>
+                )}
               </div>
-            )}
 
             {canReview && mode === "none" && (
               <div className="flex flex-wrap gap-2">
