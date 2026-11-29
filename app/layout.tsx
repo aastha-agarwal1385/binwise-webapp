@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Space_Grotesk } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { Toaster } from '@/components/ui/sonner'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk' })
 
 export const metadata: Metadata = {
-  title: 'BinWise - Smart Waste Management for a Cleaner Tomorrow',
-  description: 'BinWise is an AI-powered smart waste segregation and monitoring system that helps communities achieve cleaner, greener environments through intelligent waste classification.',
+  title: 'BinWise — Smart Waste Management Prototype',
+  description: 'BinWise connects citizens, municipal authorities and field workers to report, resolve and track waste issues in Indian cities. Demonstration prototype.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#2d8a4e',
+  themeColor: '#1f4d34',
 }
 
 export default function RootLayout({
@@ -39,9 +40,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} bg-background`}>
       <body className="font-sans antialiased">
         {children}
+        <Toaster position="top-center" richColors theme="light" />
         <Analytics />
       </body>
     </html>
